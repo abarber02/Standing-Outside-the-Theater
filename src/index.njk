@@ -1,0 +1,8 @@
+---
+layout: base.njk
+---
+{% for r in collections.reviews | reverse %}
+<article><div class="stub">{{ r.data.rating }}<small>out of 5</small></div>
+<div class="body"><h2><a href="{{ r.url }}">{{ r.data.title }}</a></h2><p class="meta">Watched {{ r.date | day }}</p></div></article>
+{% else %}<p>No reviews yet.</p>
+{% endfor %}
